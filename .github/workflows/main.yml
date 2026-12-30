@@ -16,6 +16,7 @@ jobs:
     # Only run when PR is merged or on direct push to environment branches
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true)
     runs-on: ubuntu-latest
+    environment: ${{ (github.base_ref || github.ref_name) == 'main' && 'prod' || 'staging' }}
 
     env:
       # Read connection secret
@@ -44,6 +45,18 @@ jobs:
             echo "Unexpected branch: $TARGET_BRANCH"
             exit 1
           fi
+
+      - name: Validate Snowflake credentials
+        run: |
+          missing=0
+          for name in ACCOUNT USER PASSWORD; do
+            variable="SNOWFLAKE_CONNECTIONS_ADVANCED_DATA_ENGINEERING_SNOWFLAKE_${name}"
+            if [[ -z "${!variable}" ]]; then
+              echo "::error::Missing SNOWFLAKE_${name} secret. Configure it for the ${DEPLOY_ENV} environment or repository."
+              missing=1
+            fi
+          done
+          exit "$missing"
 
       # Install Snowflake CLI GitHub Action and point to config file
       - name: Install SnowflakeCLI

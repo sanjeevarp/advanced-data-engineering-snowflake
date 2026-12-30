@@ -34,6 +34,10 @@ All of the code that you need to successfully complete the course is within this
 
 The course instructor will also be sure to reference the exact folder and name of the file to use throughout the course, so that you can follow along.
 
+#### GitHub Actions deployment
+
+The deployment workflow uses the GitHub environment `staging` for the `staging` branch and `prod` for `main`. Configure `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`, and `SNOWFLAKE_PASSWORD` as Actions secrets in each environment, or as repository secrets shared by both environments. Environment secrets take precedence over repository secrets. Configure any environment protection rules to allow deployments from the corresponding branch.
+
 #### Reporting issues or errata
 
 If you encounter technical issues with this code as you complete the course (i.e. typos, missing code, broken links, etc.), please report those issues in the course through Coursera. Ensure the issue contains sufficient detail so that it can be properly addressed.
